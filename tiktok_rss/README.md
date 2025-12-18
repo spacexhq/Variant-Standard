@@ -10,10 +10,22 @@ A simple tool to generate RSS feeds for TikTok users.
 
 ## Installation
 
+1. Clone or download the project.
+2. Install the package and dependencies:
+
 ```bash
 pip install .
 python -m playwright install
 ```
+
+3. Set your TikTok authentication token (MS_TOKEN):
+
+```bash
+export MS_TOKEN='your_ms_token_here'
+```
+
+You can get an MS_TOKEN from TikTok by inspecting browser cookies when logged into TikTok.
+Alternatively, copy `.env.example` to `.env` and fill in your credentials.
 
 ## Usage
 

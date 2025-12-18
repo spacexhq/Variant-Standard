@@ -1,13 +1,23 @@
 import argparse
 import asyncio
 import sys
+import os
 from .fetcher import fetch_user_videos
 from .rss_builder import generate_rss
+from .config import get_ms_token
 
 async def generate_user_feed(username):
     """
     Orchestrator to fetch videos and generate RSS for a single user.
     """
+    ms_token = get_ms_token()
+    if not ms_token:
+        print("ERROR: MS_TOKEN environment variable not set.")
+        print("Please set your TikTok ms_token as an environment variable:")
+        print("  export MS_TOKEN='your_token_here'")
+        print("See .env.example for more details.")
+        sys.exit(1)
+    
     print(f"Processing user: {username}")
     user_info, videos = await fetch_user_videos(username)
     if user_info and videos:
