@@ -1,0 +1,71 @@
+{"variant":"standard","id":"58341"}
+}
+You are a senior Python engineer.
+
+TASK: Clone, analyze, refactor, and reorganize the following repository into a clean, reusable, beginner-friendly Python project.
+
+Repository:
+https://github.com/conoro/tiktok-rss-flat.git
+
+STRICT RULES:
+- Do NOT invent features.
+- Do NOT over-engineer.
+- Keep logic identical unless explicitly improving structure, safety, or clarity.
+- Explain changes briefly in comments only where necessary.
+
+STEP 1 — CLONE & UNDERSTAND
+- Clone the repository.
+- Identify:
+  - Entry point
+  - Core RSS generation logic
+  - TikTok data fetching logic
+- Summarize this internally before refactoring.
+
+STEP 2 — RESTRUCTURE (MANDATORY)
+Refactor into this exact structure:
+
+tiktok_rss/
+├── src/
+│   └── tiktok_rss/
+│       ├── __init__.py
+│       ├── config.py          # constants, defaults, env handling
+│       ├── fetcher.py         # TikTok data retrieval
+│       ├── rss_builder.py     # RSS feed creation
+│       ├── utils.py           # helpers (dates, parsing, formatting)
+│       └── main.py            # CLI entry logic
+├── tests/
+│   └── test_basic.py
+├── README.md
+├── pyproject.toml
+├── .env.example
+
+STEP 3 — CODE QUALITY
+- Rename variables and functions for clarity.
+- Add Python docstrings to ALL public functions.
+- Add basic error handling (network failure, invalid input).
+- No logging frameworks; use simple print or exceptions.
+
+STEP 4 — REUSABILITY
+- Allow reuse as:
+  1. A Python import
+  2. A CLI command (example: `tiktok-rss username`)
+- Move all hard-coded values to config.py or env variables.
+
+STEP 5 — PACKAGING
+- Create `pyproject.toml` so project can be installed via pip.
+- Add a console entry point.
+
+STEP 6 — DOCUMENTATION
+README.md must include:
+- What the tool does (simple explanation)
+- Installation steps
+- CLI usage example
+- Python usage example
+- Folder structure explanation
+
+STEP 7 — FINAL OUTPUT
+- Provide the full refactored code.
+- Confirm nothing breaks original behavior.
+- End with a short bullet list explaining what changed and why.
+
+This project must remain simple, readable, and beginner-friendly.
